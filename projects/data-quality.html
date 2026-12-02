@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Quality Monitoring | Mohamed Younes</title>
+<meta name="description" content="Case study: daily automated data quality checks with an audit table and owner-tagged Slack alerts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a class="brand" href="../index.html">Mohamed Younes</a>
+<ul><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div></nav>
+
+<header class="case-hero"><div class="wrap">
+  <a class="back" href="../index.html#work">← All work</a>
+  <p class="eyebrow">Case study · Noon Academy · 2025–2026</p>
+  <h1>Automated data quality monitoring</h1>
+  <p class="lede">Data issues used to sit for days or weeks until someone noticed a strange number in a dashboard. I built a system that makes data quality visible every day and puts each problem in front of the person who owns it.</p>
+  <div class="meta"><span><b>Role:</b> design and build</span><span><b>Stack:</b> Airflow, Spark on AWS EMR, Athena, Slack API</span></div>
+</div></header>
+
+<main><div class="wrap article">
+  <h2>How it works</h2>
+  <div class="flow">
+    <div class="step"><b>Airflow</b><span>Daily schedule</span></div><div class="arrow">→</div>
+    <div class="step"><b>Spark on EMR</b><span>Short-lived cluster runs all checks</span></div><div class="arrow">→</div>
+    <div class="step hl"><b>Audit table</b><span>1 row per check per day: total, failed, rate</span></div><div class="arrow">→</div>
+    <div class="step"><b>Alert</b><span>Compare with threshold, post to Slack</span></div>
+  </div>
+  <ul>
+    <li><b>The audit table is the single source of truth.</b> One row per check per day, with total rows, failed rows, failure rate and sample IDs. You can trend it, query it and build dashboards on it.</li>
+    <li><b>Thresholds come from historical baselines</b>, so they separate normal noise from "something is broken".</li>
+    <li><b>Two kinds of checks.</b> Data checks find broken pipes: missing, null, zero or impossible values. Business-logic checks find valid data that breaks a real-world rule, for example a live class where the teacher never joined.</li>
+    <li><b>Owner-tagged alerts.</b> When a check fails, its owner is mentioned in Slack with sample IDs and a hint on where to look. Passing checks stay quiet.</li>
+    <li><b>Freshness alerts 3 times a day</b> for every warehouse table and its upstream sources, so stale data is caught before a stakeholder sees it.</li>
+    <li><b>Source-to-target reconciliation</b>, which checks row counts against the source, not just "the job succeeded".</li>
+  </ul>
+
+  <h2>What this work found and fixed</h2>
+  <ul>
+    <li>Reconciliation caught a <b>42% silent row loss</b> in feature-usage data that every other check missed. The job was "green", but the data was incomplete.</li>
+    <li>Found <b>4 source tables that had silently stopped loading</b>, with 142K+ rows missing.</li>
+    <li><b>Invalid poll durations</b> (zero, null or extreme). I fixed them with percentile-based imputation, from <b>342,116 bad records to 8,938 (−97.4%)</b>.</li>
+    <li>Duplicate session records and wrong activity start times. I fixed them in the data model so that reports downstream count correctly.</li>
+  </ul>
+  <div class="callout">The goal was not a perfect dataset on day one. It was to make data quality visible every day, so problems are found the same day, not weeks later.</div>
+
+  <div class="next"><a href="athena-cost.html">← Fixing a cloud query cost spike</a><a href="chat-classification.html">Next: LLM chat classification →</a></div>
+</div></main>
+<footer><div class="wrap">© 2026 Mohamed Younes</div></footer>
+</body>
+</html>

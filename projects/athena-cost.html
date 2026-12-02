@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Query Cost Spike | Mohamed Younes</title>
+<meta name="description" content="Case study: finding the cause of a 5x AWS Athena cost spike and cutting one dashboard's scanned data by 99%.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a class="brand" href="../index.html">Mohamed Younes</a>
+<ul><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div></nav>
+
+<header class="case-hero"><div class="wrap">
+  <a class="back" href="../index.html#work">← All work</a>
+  <p class="eyebrow">Case study · Noon Academy · 2026</p>
+  <h1>Fixing a cloud query cost spike: 99% less data scanned</h1>
+  <p class="lede">AWS Athena cost jumped 5× in a few days and the cloud team raised an urgent alert. I found the cause within hours, fixed it on the data platform side, and worked with the dashboard owner to fix the rest.</p>
+  <div class="meta"><span><b>Role:</b> investigation, platform fix, follow-up</span><span><b>Stack:</b> AWS Athena, Parquet, SQL, unit tests</span></div>
+</div></header>
+
+<main><div class="wrap article">
+  <h2>The problem</h2>
+  <p>Athena charges for every byte a query scans. Daily cost went from about <b>$5–30 to $150–215</b>. Nobody knew which workload was behind it.</p>
+
+  <h2>Finding the cause</h2>
+  <ul>
+    <li>Checked the query history and usage exports per workgroup. I ruled out the main workgroup, which scanned only about 0.23 TB a day.</li>
+    <li>Found that <b>99% of the scanned data came from one internal dashboard</b>. It auto-refreshed <b>every 60 seconds</b> while open and re-ran all its queries.</li>
+    <li>One attendance query scanned <b>3.2 GB to return 1 row</b>, about 40 GB a minute per open tab. About 99% of these runs returned data that had not changed, because the warehouse only updates 3 times a day.</li>
+    <li>Paused the two worst dashboards the same day, until they were reviewed.</li>
+  </ul>
+
+  <h2>The fix</h2>
+  <div class="flow">
+    <div class="step"><b>Dashboard query</b><span>Same SQL, run again</span></div><div class="arrow">→</div>
+    <div class="step hl"><b>Has data changed?</b><span>Cheap row-count check every 10 min, ~0 bytes on Parquet</span></div><div class="arrow">→</div>
+    <div class="step hl"><b>No: reuse result</b><span>0 bytes scanned, faster load</span></div><div class="arrow">→</div>
+    <div class="step"><b>Yes: scan fresh</b><span>With a 10 GB per-query cap</span></div>
+  </div>
+  <p class="caption">Result reuse is synced with the pipeline schedule, so users never see stale data after a refresh.</p>
+  <ol>
+    <li><b>Reuse results until the data changes.</b> I used Athena's built-in result reuse, so identical queries cost 0 bytes. A small job checks row counts every 10 minutes to detect new data. There is also a hard refresh 2 hours after each pipeline run, a safe fallback if the check fails, and a kill switch. Unit tests cover it, including a real database test for change detection.</li>
+    <li><b>A per-query scan limit</b> of 10 GB on the dashboard workgroup, so one bad query can't run up the bill.</li>
+    <li><b>Refresh changes with the dashboard owner.</b> The refresh moved from every 60 seconds to on page load, which cut reads by 76%. Later, a nightly bulk refresh of all students caused a second spike. The weekly report now refreshes once a week, and the monthly one runs once.</li>
+  </ol>
+
+  <h2>Result</h2>
+  <div class="table-scroll"><table class="result-table">
+    <tr><th>Stage</th><th>Data scanned / week</th><th>Cost / week</th></tr>
+    <tr><td>Spike</td><td>~146 TB</td><td>~$729</td></tr>
+    <tr><td>After caching + page-load refresh</td><td>~31 TB</td><td>~$153</td></tr>
+    <tr><td>After refresh schedule changes</td><td><b>~1 TB</b></td><td><b>~$5</b></td></tr>
+  </table></div>
+  <p><b>−99% scanned data on that dashboard, about $724 a week (~$3K a month) saved.</b> Daytime use stayed the same, so the drop came from the fixes, not from fewer users.</p>
+  <div class="callout">Honest note: most of the savings came from fewer re-runs, not from caching. Each student's report is different SQL, so there is little to reuse. The caching still protects every other dashboard on the platform.</div>
+
+  <div class="next"><a href="ai-analyst.html">← Self-serve AI Analyst</a><a href="data-quality.html">Next: Data quality monitoring →</a></div>
+</div></main>
+<footer><div class="wrap">© 2026 Mohamed Younes</div></footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Retention Tool | Mohamed Younes</title>
+<meta name="description" content="Case study: rebuilding a data retention tool for petabyte-scale telecom storage, from 3 days to 1 hour 20 minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a class="brand" href="../index.html">Mohamed Younes</a>
+<ul><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div></nav>
+
+<header class="case-hero"><div class="wrap">
+  <a class="back" href="../index.html#work">← All work</a>
+  <p class="eyebrow">Case study · LigaData · 2023–2025</p>
+  <h1>Distributed data retention tool</h1>
+  <p class="lede">Telecom pipelines write huge amounts of data to distributed storage, and old data must be deleted on a policy. The existing retention tool took three days per run. I rebuilt it to run in 1 hour 20 minutes on the same hardware.</p>
+  <div class="meta"><span><b>Role:</b> owner of the enhancement</span><span><b>Stack:</b> Python, distributed storage (HDFS, BeeGFS, Ceph), PostgreSQL, Grafana</span></div>
+</div></header>
+
+<main><div class="wrap article">
+  <h2>The problem</h2>
+  <p>I took over an existing retention tool. On petabyte-scale storage, one cleaning run took about three days, and monitoring of what was deleted was limited.</p>
+
+  <h2>What I did</h2>
+  <div class="flow">
+    <div class="step"><b>Retention policy</b><span>Per pipeline</span></div><div class="arrow">→</div>
+    <div class="step hl"><b>Distributed run</b><span>On shared storage and local nodes</span></div><div class="arrow">→</div>
+    <div class="step"><b>Audit tables</b><span>PostgreSQL, summary and detail level</span></div><div class="arrow">→</div>
+    <div class="step"><b>Grafana</b><span>Real-time monitoring</span></div>
+  </div>
+  <ul>
+    <li><b>Distributed processing:</b> the tool can now run on shared storage and on local nodes in parallel, using resources that were already there.</li>
+    <li><b>Refactored code</b> for maintainability and scale.</li>
+    <li><b>Two audit tables in PostgreSQL:</b> a summary of parent directories per pipeline, and a detail table with every file deletion. Every run is now auditable.</li>
+    <li><b>A Grafana dashboard</b> showing retention activity, system performance and the data lifecycle in real time.</li>
+  </ul>
+
+  <h2>Result</h2>
+  <p><b>Run time went from about 3 days to 1 hour 20 minutes on the same resources</b>, with full audit history and live monitoring.</p>
+
+  <div class="next"><a href="team-feedback.html">← Team feedback pipeline</a><a href="../index.html#work">All work →</a></div>
+</div></main>
+<footer><div class="wrap">© 2026 Mohamed Younes</div></footer>
+</body>
+</html>

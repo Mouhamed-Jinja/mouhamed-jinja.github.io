@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Younes | Data Engineer</title>
+<meta name="description" content="Mohamed Younes — Data Engineer and Analytics Engineer. Reliable data pipelines, data quality systems and AI-powered data products.">
+<meta property="og:title" content="Mohamed Younes | Data Engineer & Analytics Engineer">
+<meta property="og:description" content="Case studies: self-serve AI analyst, fixing a cloud query cost spike, LLM classification pipelines, data quality monitoring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f5fbf'/><text x='16' y='22' font-family='Georgia' font-size='17' fill='white' text-anchor='middle'>MY</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Mohamed Younes</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li class="hide-sm"><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li class="hide-sm"><a href="#open-source">Open source</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+    <div>
+    <p class="eyebrow">Data Engineer · Analytics Engineer</p>
+    <h1>I build data pipelines people can trust, and the tools that make data easy to use.</h1>
+    <p class="lede">4+ years building data platforms, from petabyte-scale telecom pipelines to an EdTech data warehouse on AWS. I care about data quality, cost and real business impact, and I use LLMs where they actually help.</p>
+    <div class="actions">
+      <a class="btn primary" href="#work">See case studies</a>
+      <a class="btn" href="https://www.linkedin.com/in/mohamed-younies-82b715225/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Mouhamed-Jinja" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    </div>
+    <img class="hero-photo" src="assets/photo.jpg" alt="Mohamed Younes" width="240" height="240" onerror="this.style.display='none'">
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">−99%</div><div class="lbl">data scanned by a costly dashboard, ~$3K/month saved</div></div>
+      <div class="stat"><div class="num">97.6%</div><div class="lbl">accuracy of an LLM pipeline labelling Arabic student chat</div></div>
+      <div class="stat"><div class="num">3 days → 1h20m</div><div class="lbl">data retention job, same hardware</div></div>
+      <div class="stat"><div class="num">−97%</div><div class="lbl">invalid records after a data quality fix (342K → 8.9K)</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="work">
+  <div class="wrap">
+    <h2 class="section-title">Featured work</h2>
+    <p class="section-sub">Real production projects. Each case study covers the problem, how I solved it and the result.</p>
+
+    <div class="grid">
+      <a class="card" href="projects/ai-analyst.html">
+        <div class="where">Noon Academy · 2026</div>
+        <h3>Self-serve AI Analyst with a feedback loop</h3>
+        <p>Staff ask data questions in plain language and get answers from the data warehouse in seconds. Every answer is logged, reviewed and used to improve the business rules.</p>
+        <ul class="tags"><li>Claude</li><li>MCP</li><li>Athena</li><li>Data modelling</li></ul>
+        <span class="more">Read case study →</span>
+      </a>
+
+      <a class="card" href="projects/athena-cost.html">
+        <div class="where">Noon Academy · 2026</div>
+        <h3>Fixing a cloud query cost spike</h3>
+        <div class="impact">−99% data scanned by one dashboard (146 TB → ~1 TB a week) · ~$3K/month saved</div>
+        <p>Found why query costs jumped 5× in a few days, then fixed it with result caching, query limits and smarter refresh schedules.</p>
+        <ul class="tags"><li>AWS Athena</li><li>Cost optimization</li><li>Caching</li></ul>
+        <span class="more">Read case study →</span>
+      </a>
+
+      <a class="card" href="projects/data-quality.html">
+        <div class="where">Noon Academy · 2025–2026</div>
+        <h3>Automated data quality monitoring</h3>
+        <div class="impact">Caught a 42% silent row loss that every other check missed</div>
+        <p>Daily checks on Spark, an audit table as the single source of truth, and Slack alerts that tag the owner with examples to investigate.</p>
+        <ul class="tags"><li>Spark</li><li>EMR</li><li>Airflow</li><li>Slack</li></ul>
+        <span class="more">Read case study →</span>
+      </a>
+
+      <a class="card" href="projects/chat-classification.html">
+        <div class="where">Noon Academy · 2025</div>
+        <h3>LLM pipeline for classroom chat sentiment</h3>
+        <div class="impact">97.6% accuracy · ~$6/day to run</div>
+        <p>A daily pipeline that labels Arabic student chat messages by emotion and reason, and feeds a session health metric.</p>
+        <ul class="tags"><li>AWS Bedrock</li><li>Claude Haiku</li><li>Airflow</li><li>Python</li></ul>
+        <span class="more">Read case study →</span>
+      </a>
+
+      <a class="card" href="projects/team-feedback.html">
+        <div class="where">Noon Academy · 2026</div>
+        <h3>Team feedback pipeline</h3>
+        <div class="impact">18,699 signals from 16,793 responses in the first 2 days</div>
+        <p>Brings student and staff feedback from many sources into one table, and routes each comment to the team that can act on it.</p>
+        <ul class="tags"><li>SQL</li><li>Data modelling</li><li>Data routing</li></ul>
+        <span class="more">Read case study →</span>
+      </a>
+
+      <a class="card" href="projects/dfs-retention.html">
+        <div class="where">LigaData · 2023–2025</div>
+        <h3>Distributed data retention tool</h3>
+        <div class="impact">3 days → 1h20m on the same resources</div>
+        <p>Rebuilt a retention tool for petabyte-scale telecom storage to run in parallel, with audit tables and a Grafana dashboard.</p>
+        <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>Grafana</li><li>HDFS</li></ul>
+        <span class="more">Read case study →</span>
+      </a>
+    </div>
+
+    <h3 style="margin:40px 0 14px;font-size:18px">More professional work</h3>
+    <div class="grid three">
+      <div class="card">
+        <div class="where">LigaData</div>
+        <h3>Data quality tool for telecom data</h3>
+        <p>Helped build versions 2 and 3 of a tool that validates petabyte-scale data. Added anomaly detection and forecasting with AutoARIMA and LOF.</p>
+        <ul class="tags"><li>Python</li><li>Spark</li><li>Anomaly detection</li></ul>
+      </div>
+      <div class="card">
+        <div class="where">LigaData</div>
+        <h3>ETL pipelines for new data feeds</h3>
+        <p>Extracted customer feeds from the landing zone, enriched and de-duplicated them, and loaded them into the HDFS reporting layer for Hive and Presto.</p>
+        <ul class="tags"><li>Spark</li><li>Hive</li><li>Presto</li></ul>
+      </div>
+      <div class="card">
+        <div class="where">Noon Academy</div>
+        <h3>Analytics data model fixes</h3>
+        <p>Fixed session de-duplication, missing school cohorts and wrong activity timings in the data warehouse, so every downstream report counts correctly.</p>
+        <ul class="tags"><li>Spark SQL</li><li>Data modelling</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 class="section-title">Skills</h2>
+    <p class="section-sub">What I use day to day.</p>
+    <div class="skills">
+      <div><b>Languages</b><span>Python, SQL, Scala</span></div>
+      <div><b>Processing &amp; streaming</b><span>Apache Spark, Kafka, Hive, Presto</span></div>
+      <div><b>Orchestration &amp; CI/CD</b><span>Airflow, Docker, GitHub Actions</span></div>
+      <div><b>Cloud</b><span>AWS: Athena, EMR, S3, Bedrock</span></div>
+      <div><b>Databases &amp; storage</b><span>PostgreSQL, MySQL, MongoDB, Cassandra, HDFS</span></div>
+      <div><b>Data quality &amp; modelling</b><span>Star schemas, data tests, freshness and reconciliation checks</span></div>
+      <div><b>AI &amp; LLMs</b><span>Claude, AWS Bedrock, MCP, LLM classification, LLM answer evaluation</span></div>
+      <div><b>BI &amp; monitoring</b><span>Power BI, Tableau, Grafana, Excel</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2 class="section-title">Experience</h2>
+    <p class="section-sub">&nbsp;</p>
+    <ul class="timeline">
+      <li>
+        <div class="when">Jun 2025 – Present<br>Remote · London, UK</div>
+        <div><h3>Analytics Engineer II · Noon Academy</h3>
+        <p>Built a self-serve AI analyst, LLM data pipelines and automated data quality monitoring for a social learning platform. Fixed a cloud query cost spike, saving ~$3K a month.</p></div>
+      </li>
+      <li>
+        <div class="when">Apr 2023 – Jun 2025<br>Remote · California, USA</div>
+        <div><h3>Data Engineer · LigaData</h3>
+        <p>Designed and optimized petabyte-scale pipelines for telecom analytics. Built retention and data quality tools, and automated environment setup across hundreds of cluster nodes.</p></div>
+      </li>
+      <li>
+        <div class="when">Mar 2024 – Jun 2024<br>Remote · Part-time</div>
+        <div><h3>Computer Science Instructor · iSchool</h3>
+        <p>Taught Python and game development to 80 students and designed a remote curriculum.</p></div>
+      </li>
+      <li>
+        <div class="when">Sep 2021 – Mar 2023<br>Cairo, Egypt</div>
+        <div><h3>Analytics Engineer · Cadeau</h3>
+        <p>Built dashboards and reports with Power BI, SQL and Python to support business decisions.</p></div>
+      </li>
+      <li>
+        <div class="when">Education</div>
+        <div><h3>B.A. Computer Science &amp; Artificial Intelligence · Benha University</h3>
+        <p>Certifications: ITI Business Intelligence (SQL Server, Power BI, Tableau) · DataCamp Data Analysis with Python.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="open-source">
+  <div class="wrap">
+    <h2 class="section-title">Open-source projects</h2>
+    <p class="section-sub">Side projects on GitHub, with code and setup guides.</p>
+    <div class="grid three">
+      <a class="card" href="https://github.com/Mouhamed-Jinja/Spark-Kafka-Cassandra-Streaming-Pipeline" target="_blank" rel="noopener">
+        <h3>Real-time streaming pipeline</h3>
+        <p>End-to-end streaming with Kafka, Spark Streaming and Cassandra, orchestrated by Airflow, on Docker Compose.</p>
+        <ul class="tags"><li>Kafka</li><li>Spark</li><li>Cassandra</li><li>Airflow</li></ul>
+        <span class="more">View on GitHub ↗</span>
+      </a>
+      <a class="card" href="https://github.com/Mouhamed-Jinja/PostgresBlend-Data-Pipeline" target="_blank" rel="noopener">
+        <h3>PostgresBlend data warehouse</h3>
+        <p>Merges CSV, JSON, Parquet and MySQL sources into a PostgreSQL star schema with Spark.</p>
+        <ul class="tags"><li>Spark</li><li>PostgreSQL</li><li>Star schema</li></ul>
+        <span class="more">View on GitHub ↗</span>
+      </a>
+      <a class="card" href="https://github.com/Mouhamed-Jinja/Hadoop-Docker-Spark-Sql-Hive-Data-Integration-and-Warehousing-Project" target="_blank" rel="noopener">
+        <h3>Hadoop + Hive warehouse</h3>
+        <p>Data integration and warehousing on Hadoop with Spark SQL and Hive.</p>
+        <ul class="tags"><li>Hadoop</li><li>Hive</li><li>Spark SQL</li></ul>
+        <span class="more">View on GitHub ↗</span>
+      </a>
+      <a class="card" href="https://github.com/Mouhamed-Jinja/postgres-s3-data-migration-with-airflow" target="_blank" rel="noopener">
+        <h3>PostgreSQL → S3 migration</h3>
+        <p>Airflow DAGs that move data from PostgreSQL to AWS S3 using hooks, operators and connections.</p>
+        <ul class="tags"><li>Airflow</li><li>AWS S3</li><li>PostgreSQL</li></ul>
+        <span class="more">View on GitHub ↗</span>
+      </a>
+      <a class="card" href="https://github.com/Mouhamed-Jinja/Postgres-Database-Replication" target="_blank" rel="noopener">
+        <h3>PostgreSQL replication</h3>
+        <p>One primary and three read replicas with Docker Compose, for high-load reads.</p>
+        <ul class="tags"><li>PostgreSQL</li><li>Docker</li></ul>
+        <span class="more">View on GitHub ↗</span>
+      </a>
+      <a class="card" href="https://github.com/Mouhamed-Jinja/Python-Airflow-Postgres-Docker-DWH" target="_blank" rel="noopener">
+        <h3>Airflow ETL to a data warehouse</h3>
+        <p>Airflow DAGs that extract, transform and load data into a PostgreSQL warehouse.</p>
+        <ul class="tags"><li>Airflow</li><li>Python</li><li>PostgreSQL</li></ul>
+        <span class="more">View on GitHub ↗</span>
+      </a>
+    </div>
+    <p style="margin-top:18px"><a href="https://github.com/Mouhamed-Jinja?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub ↗</a></p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2 class="section-title">Let's talk</h2>
+      <p class="section-sub" style="margin-bottom:18px">Interested in Data Engineer and Analytics Engineer opportunities. The best way to reach me is email or LinkedIn.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:mohamedyounies2011@gmail.com">mohamedyounies2011@gmail.com</a>
+        <a class="btn" href="tel:+201022064582">+20 102 206 4582</a>
+        <a class="btn" href="https://wa.me/201022064582" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="https://www.linkedin.com/in/mohamed-younies-82b715225/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Mouhamed-Jinja" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.novypro.com/profile_projects/mohamed-younies" target="_blank" rel="noopener">Dashboards (NovyPro)</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Mohamed Younes · Cairo, Egypt</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Feedback Pipeline | Mohamed Younes</title>
+<meta name="description" content="Case study: one pipeline that turns student and staff feedback from many sources into weekly signals for each team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a class="brand" href="../index.html">Mohamed Younes</a>
+<ul><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div></nav>
+
+<header class="case-hero"><div class="wrap">
+  <a class="back" href="../index.html#work">← All work</a>
+  <p class="eyebrow">Case study · Noon Academy · 2026</p>
+  <h1>Team feedback pipeline</h1>
+  <p class="lede">Feedback was spread across many surveys, staff reports and the class chat, and no team saw what belonged to them. I designed and built one pipeline that collects it all, turns it into good and bad signals, and sends each comment to the team that can act on it.</p>
+  <div class="meta"><span><b>Role:</b> pipeline design, build, production rollout</span><span><b>Stack:</b> SQL, data modelling, scheduled nightly pipeline</span></div>
+</div></header>
+
+<main><div class="wrap article">
+  <h2>Design</h2>
+  <div class="flow">
+    <div class="step"><b>Student surveys</b><span>Session reactions, ratings, weekly and onboarding surveys</span></div><div class="arrow">+</div>
+    <div class="step"><b>Staff reports</b><span>Teacher, supervisor and school lead check-ins</span></div><div class="arrow">+</div>
+    <div class="step"><b>Class chat</b><span>Labelled by the LLM pipeline</span></div><div class="arrow">→</div>
+    <div class="step hl"><b>One signals table</b><span>Good / bad, reason, topic, owning team</span></div>
+  </div>
+  <ul>
+    <li><b>One shared model</b> for very different sources: star ratings, emoji reactions, yes/no checks, free-text comments and chat labels all become one signal row with a direction and a reason.</li>
+    <li><b>Routing rules agreed with the business.</b> Every topic, such as internet problems, app freezing or unclear explanations, maps to exactly one owning team, so nothing is lost or counted twice.</li>
+    <li><b>Ratings tell you what, comments tell you why.</b> Each team sees its signals with the comments behind them, grouped into topics.</li>
+    <li>Runs nightly, with a full data dictionary for every column.</li>
+  </ul>
+
+  <h2>Result</h2>
+  <ul>
+    <li>Live in production. In the <b>first two days</b> it processed <b>18,699 signals from 16,793 responses</b> from students, teachers, supervisors and school leads, routed to <b>12 teams</b>.</li>
+    <li>The output is one table with every signal, its reason, its topic and its owning team. It is ready for a weekly per-team dashboard, which is the next step.</li>
+  </ul>
+
+  <div class="next"><a href="chat-classification.html">← LLM chat classification</a><a href="dfs-retention.html">Next: Distributed retention tool →</a></div>
+</div></main>
+<footer><div class="wrap">© 2026 Mohamed Younes</div></footer>
+</body>
+</html>

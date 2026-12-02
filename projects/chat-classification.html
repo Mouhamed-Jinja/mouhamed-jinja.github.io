@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Chat Classification | Mohamed Younes</title>
+<meta name="description" content="Case study: a daily LLM pipeline on AWS Bedrock that labels Arabic student chat by emotion and reason with 97.6% accuracy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a class="brand" href="../index.html">Mohamed Younes</a>
+<ul><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div></nav>
+
+<header class="case-hero"><div class="wrap">
+  <a class="back" href="../index.html#work">← All work</a>
+  <p class="eyebrow">Case study · Noon Academy · 2025</p>
+  <h1>LLM pipeline for classroom chat sentiment</h1>
+  <p class="lede">Students often clicked a happy reaction but complained in the chat. I built a daily pipeline that reads Arabic student chat messages with an LLM, labels each one with an emotion and a reason, and adds this signal to the session health metric.</p>
+  <div class="meta"><span><b>Role:</b> design, build, validation</span><span><b>Stack:</b> Python, Airflow, AWS Bedrock (Claude Haiku), Athena, S3</span></div>
+</div></header>
+
+<main><div class="wrap article">
+  <h2>The problem</h2>
+  <p>The session health score ("session temperature") used only reaction clicks and end-of-class surveys. The chat had the real story: "no sound", "I didn't understand", "not enough time". But it was short, informal Arabic in mixed dialects, full of emojis and stretched letters. Keyword rules could not read it.</p>
+
+  <h2>Pipeline</h2>
+  <div class="flow">
+    <div class="step"><b>Extract</b><span>Daily student messages from the warehouse</span></div><div class="arrow">→</div>
+    <div class="step"><b>Clean in SQL</b><span>Drop greetings, numbers, 1-char; label emoji-only in SQL</span></div><div class="arrow">→</div>
+    <div class="step hl"><b>Classify</b><span>Claude Haiku on Bedrock, batches of 100, temperature 0</span></div><div class="arrow">→</div>
+    <div class="step"><b>Load</b><span>S3 + Athena table, joined to sessions</span></div>
+  </div>
+  <ul>
+    <li><b>5 emotions</b> (loved, stronger, sad, confused, neutral) plus a <b>reason</b> for each, such as technical issue, understanding issue, time pressure or gratitude.</li>
+    <li><b>A prompt written for the domain:</b> Saudi and Egyptian dialect examples, priority rules for unclear cases, and rules for emoji-only and mixed-emoji messages.</li>
+    <li><b>Built for production:</b> retries with backoff, failed batches logged without stopping the run, results uploaded in chunks, and credentials kept in Airflow connections.</li>
+    <li><b>Cost control:</b> cleaning and emoji-only labelling happen in SQL, so only useful text reaches the model. It costs <b>~$6 a day</b>.</li>
+  </ul>
+
+  <h2>Validation and impact</h2>
+  <ul>
+    <li><b>97.6% accuracy</b> on a hand-labelled set of 83 messages, with only 2 mistakes.</li>
+    <li>The new metric showed sessions scoring <b>5–8 points lower</b> than the old one. That isn't bad news, it's more accurate news: students were hiding problems behind positive clicks.</li>
+    <li>The reasons power a <b>5-minute interval view</b> of each session, so review teams can see exactly when a class went wrong and why, without watching the whole recording.</li>
+    <li>The same labels later fed the <a href="team-feedback.html">team feedback pipeline</a>.</li>
+  </ul>
+
+  <div class="next"><a href="data-quality.html">← Data quality monitoring</a><a href="team-feedback.html">Next: Team feedback pipeline →</a></div>
+</div></main>
+<footer><div class="wrap">© 2026 Mohamed Younes</div></footer>
+</body>
+</html>

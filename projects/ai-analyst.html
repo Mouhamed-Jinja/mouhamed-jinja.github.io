@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-serve AI Analyst | Mohamed Younes</title>
+<meta name="description" content="Case study: a self-serve AI analyst on the company data warehouse, with logging, analyst review and escalation built in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a class="brand" href="../index.html">Mohamed Younes</a>
+<ul><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div></nav>
+
+<header class="case-hero"><div class="wrap">
+  <a class="back" href="../index.html#work">← All work</a>
+  <p class="eyebrow">Case study · Noon Academy · 2026</p>
+  <h1>Self-serve AI Analyst with a feedback loop</h1>
+  <p class="lede">Anyone in the company can ask a data question in plain language and get an answer from the data warehouse in seconds, built on the same business rules the analysts use. When an answer is wrong, it is caught, owned and fixed once for everyone.</p>
+  <div class="meta"><span><b>Role:</b> owner and builder</span><span><b>Timeline:</b> Jun – Oct 2026</span><span><b>Stack:</b> Claude, MCP, AWS Athena, Slack, Notion</span></div>
+</div></header>
+
+<main><div class="wrap article">
+  <h2>The problem</h2>
+  <p>School leads, product managers, operations and teachers had to message an analyst and wait in a queue, even for a simple number. Analysts spent their time on repeated lookups and fixed the same mistake more than once. Management had no view of how many requests came in or how accurate the answers were.</p>
+
+  <h2>What I built</h2>
+  <div class="flow">
+    <div class="step"><b>Ask</b><span>Question in plain language in Claude</span></div><div class="arrow">→</div>
+    <div class="step hl"><b>Scope check</b><span>Confirms metric, population and date range</span></div><div class="arrow">→</div>
+    <div class="step hl"><b>Business rules</b><span>Reviewed registry of tables, columns and rules</span></div><div class="arrow">→</div>
+    <div class="step"><b>Query</b><span>Read-only SQL on the warehouse, logged</span></div><div class="arrow">→</div>
+    <div class="step"><b>Review &amp; fix</b><span>Analyst scores it, fix goes back into the rules</span></div>
+  </div>
+  <p class="caption">The loop: every correction improves the next answer for everyone.</p>
+  <ul>
+    <li><b>An MCP server over the data warehouse.</b> The assistant must look up tables and read the business rules before it writes SQL. It asks for a date range when one is missing, and it says what it assumed.</li>
+    <li><b>A reviewed business-rules registry.</b> Table and column definitions, metric definitions and known traps, with an approval step before the assistant reads any change.</li>
+    <li><b>Logging of every question and query</b>, so any answer can be reviewed later.</li>
+    <li><b>Escalation from the same chat.</b> A user says "escalate this to an analyst". This opens a ticket with an owner and posts to the data team's Slack channel. Each request gets one ticket and one thread, and the AI proposes a fix on each new ticket.</li>
+    <li><b>Daily reminders</b> for tickets nobody has picked up, and analyst comments relayed back to the person who asked.</li>
+    <li><b>Automatic checks on dashboard queries.</b> Risky or wasteful queries are flagged, and the dashboard owner gets a ticket. The first catch was a query that scanned every date partition and ran 3,876 times.</li>
+  </ul>
+
+  <h2>Measuring accuracy</h2>
+  <p>I set up an accuracy benchmark from <b>30 real stakeholder questions</b>. The baseline was <b>83%</b>. Every failure was traced to a root cause, such as a missing business rule or a misleading column name, and fixed in the registry. For an independent number, analysts now review a random monthly sample against a <b>90% target</b>, and nobody reviews their own work.</p>
+  <div class="callout">What I learned: a correct query on bad data is still a wrong answer. That is why this project and the <a href="data-quality.html">data quality monitoring</a> work go together.</div>
+
+  <h2>Result</h2>
+  <ul>
+    <li>Live in production and handed over to the analytics team, who now run the review loop.</li>
+    <li>Stakeholders get numbers in seconds instead of waiting in a queue.</li>
+    <li>Every request is on one board with an owner and a status, and accuracy is measured every month.</li>
+  </ul>
+
+  <div class="next"><a href="../index.html#work">← All work</a><a href="athena-cost.html">Next: Fixing a cloud query cost spike →</a></div>
+</div></main>
+<footer><div class="wrap">© 2026 Mohamed Younes</div></footer>
+</body>
+</html>
